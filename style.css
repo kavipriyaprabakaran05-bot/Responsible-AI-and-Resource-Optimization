@@ -1,0 +1,190 @@
+/* --- Modern Design System --- */
+:root {
+    --bg-color: #0d1117;
+    --panel-bg: rgba(22, 27, 34, 0.7);
+    --border-color: rgba(48, 54, 61, 0.6);
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.2);
+    --success: #3fb950;
+    --warning: #d29922;
+    --danger: #f85149;
+    --glass-blur: blur(12px);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-bs-theme="light"] {
+    --bg-color: #f6f8fa;
+    --panel-bg: rgba(255, 255, 255, 0.75);
+    --border-color: rgba(208, 215, 222, 0.5);
+    --text-primary: #1f2328;
+    --text-secondary: #636c76;
+    --accent: #0969da;
+    --accent-glow: rgba(9, 105, 218, 0.15);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: var(--transition-smooth);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(88, 166, 255, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 148, 158, 0.05) 0px, transparent 50%);
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-brand {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* --- Glassmorphism Cards --- */
+.glass-card {
+    background: var(--panel-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 1.25rem !important;
+    transition: var(--transition-smooth) !important;
+}
+
+.glass-card:hover {
+    border-color: var(--accent) !important;
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.25) !important;
+    transform: translateY(-4px);
+}
+
+/* --- Dashboard Specifics --- */
+.chart-container canvas {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+/* Progress bar pulse */
+.progress-bar {
+    transition: width 1s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: placeholder-glow 2s infinite;
+}
+
+@keyframes placeholder-glow {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Animations */
+.row>* {
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered animation for grid items */
+.row> :nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.row> :nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.row> :nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Utility Classes */
+.bg-dark-subtle {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+#mitigationList li {
+    padding: 0.25rem 0;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1f6feb, #58a6ff);
+    border: none;
+    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(88, 166, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-check:checked+.btn-outline-primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* Table styling override */
+.table {
+    --bs-table-bg: transparent;
+    font-size: 0.875rem;
+}
+
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+/* Modal Inner Shadow */
+.shadow-inner {
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
